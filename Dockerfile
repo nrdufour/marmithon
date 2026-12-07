@@ -30,7 +30,7 @@ RUN COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown") && \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -ldflags="-s -w -X 'marmithon/command.GitCommit=${COMMIT}' -X 'marmithon/command.BuildTime=${BUILD_TIME}'"
 
 # -----------------------------------------------------------------------------
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Re-declare ARGs so they're available in this stage
 ARG IMAGE_SOURCE
